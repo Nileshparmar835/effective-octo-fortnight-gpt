@@ -1,0 +1,54 @@
+"""Start a character-driven 3D lesson, preserving every existing episode."""
+
+import json, re, sys
+from pathlib import Path
+
+
+def create(title, base=Path("episodes")):
+    slug = re.sub("[^a-z0-9]+", "-", title.lower()).strip("-")
+    if not slug:
+        raise ValueError("Give the episode a title")
+    folder = base / slug
+    folder.mkdir(parents=True, exist_ok=False)
+    rows = [
+        [key, heading, "", rate, "primary"]
+        for key, heading, rate in [
+            ("action", "An ordinary action", 1.06),
+            ("puzzle", "An unexpected result", 1.02),
+            ("question", title, 0.95),
+            ("inside", "Follow the cause", 1.02),
+            ("change", "What changes?", 0.99),
+            ("return", "Back in the room", 1.01),
+        ]
+    ]
+    spec = dict(
+        renderer="cinema",
+        title=title,
+        voice="am_michael:0.76,am_eric:0.24",
+        actors={"question": "am_puck", "return": "am_puck"},
+        sources={"primary": "ADD_VERIFIED_URL"},
+        scenes=rows,
+    )
+    (folder / "lesson.json").write_text(json.dumps(spec, indent=2), encoding="utf8")
+    (folder / "scenes.py").write_text(
+        """from stage3d import *
+from actor import max_rig
+
+def shot(s,key,p,t,talk):
+    # UNFINISHED_SHOT: replace the test object with a topic-specific mechanism.
+    if key in ('inside','change'):
+        s.box((0,0,0),(1.4,1.4,1.4),'27B4C0',rot(.2,t*.4))
+        return s.shoot(V(1,1,5),V(0,0,0))
+    s.box((0,-.07,0),(9,.14,9),'E6B67E')
+    max_rig(s,t,(0,0,0),0,.18*sin(t),[(-.52,1.1,.16),(.54,1.21+.35*ease(p),.31)],
+            question=float(key=='question'),smile=float(key=='return'),
+            talk=talk if key in ('question','return') else 0)
+    return s.shoot(V(.6-p,1.85,6.1-.5*ease(p)),V(0,1.43,0),40,'FEDDAA')
+""",
+        encoding="utf8",
+    )
+    print(folder / "lesson.json")
+
+
+if __name__ == "__main__":
+    create(" ".join(sys.argv[1:]))

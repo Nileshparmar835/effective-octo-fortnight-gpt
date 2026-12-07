@@ -1,43 +1,44 @@
-# How It Works
-A local animation studio for Claude Code. Start with a question, trace one concrete example, then show the mechanism underneath. The finished example follows a pizza menu from a phone to an EC2 instance and back.
+# How It Works | Character-led 3D explainers
 
-[Watch the demo](demo/Who-hosts-AWS.mp4) · [See all 12 shots](demo/preview.jpg) · [Read the script](episodes/aws/storyboard.md) · [Check the evidence](episodes/aws/research.md)
+A curious person, a real-world clue and a trip inside the mechanism. This studio creates vertical 3D educational films locally with Python, ModernGL, Kokoro and FFmpeg.
 
-## Start in Claude Code
+**[Watch the refrigerator demo](demo/fridge/Fridge.mp4)** · [Storyboard](episodes/fridge/storyboard.md) · [Sources](episodes/fridge/research.md) · [Production checks](demo/fridge/audit.json)
 
-Open this directory and enter
+![Twelve frames of Max and his refrigerator](demo/fridge/preview.jpg)
 
-    /direct-education How does a refrigerator move heat out of the food compartment?
+## Direct a new film with Claude Code
 
-Claude researches and writes each lesson, designs the objects, implements episode-specific animation and runs the local tools. The Python renderer needs an authored lesson and drawing module. It does not call a language model. Rendering uses the locally cached Kokoro model and voices, an original synthesized music bed, Pillow and FFmpeg. Claude access and web research are separate.
+Open this folder and enter
 
-## Setup and replay
+    /direct-education Why does a bicycle stay upright while moving?
 
-Use Python 3.12, FFmpeg and ffprobe on PATH with libx264 and AAC support. From the root, run
+Claude researches the question, writes the dialogue and implements the topic-specific action in an episode module. The renderer animates the authored scene. A prompt is handled by Claude Code. Python alone does not write scripts or design new mechanisms. Claude access and research are separate from the free local tools.
+
+## Install once
+
+Use Python 3.12 with FFmpeg and ffprobe on PATH, including libx264 and AAC. For Windows use a current desktop graphics driver with OpenGL 3.3 or newer. Linux uses EGL and supports Mesa software rendering without a dedicated GPU. Install libegl1 and libgl1-mesa-dri on Debian or Ubuntu. Use espeak-ng if requested by the phonemizer.
 
     python -m venv .venv
     .venv\Scripts\activate
     python -m pip install -r requirements.txt
     python fetch_models.py
-    python make.py episodes/aws/lesson.json
-    python make.py episodes/aws/lesson.json --full
 
-On macOS or Linux activate with `source .venv/bin/activate`. Install espeak-ng if the phonemizer reports a missing library. The model setup downloads two files from the source repository at the pinned commit and verifies SHA-256 before use. Subsequent rendering is offline. The first make.py command generates narration, timing, captions and a preview. The full build regenerates narration, encodes MP4 and checks both streams, captions and timing. Results live in episodes/aws/build. To reuse unchanged narration after drawing edits run `python render.py episodes/aws/lesson.json --full` followed by `python verify.py episodes/aws`.
+On Linux or macOS activate with `source .venv/bin/activate`. The two [Kokoro assets already hosted on GitHub](https://github.com/Nileshparmar835/fictional-funicular/tree/97e2b33427c381455617476b348e61a3a5104bbb/project/models) are pinned to the parent repository commit. The downloader verifies SHA-256 and safely reuses a local copy. For a machine without internet, copy the two model files into models/ and install dependencies from an offline wheel cache. Synthesis, rendering, scoring and QA make no service calls once assets are present.
 
-## Make another lesson
+## Rebuild the refrigerator film
 
-Run `python new_video.py "How does a fan work"`. Fill in the generated lesson.json and scenes.py. The empty lines and source placeholder deliberately prevent an unfinished lesson from rendering. Review episode Python before running it, as it executes locally.
+    python make.py episodes/fridge/lesson.json
+    python make.py episodes/fridge/lesson.json --full
 
-Each scene row has five ordered fields
+The preview writes a 12-shot contact sheet, a 36-frame motion sheet and the dry voice track. The full route encodes a candidate at 1080 × 1920, 30 fps and verifies it before replacing build/video.mp4. The GitHub demo is a smaller 540 × 960 viewing copy. The build directory also contains captions.srt, mix.wav, narration.wav, beats.json, words.json, audit.json and VoiceReport.txt. Duration comes from the actual voice samples plus pauses.
 
-    ["spin", "Moving air", "The tilted blades push air forward.", 1.02, "primary"]
+## How the pipeline works
 
-The first field selects a drawing in draw(stage, key, progress). The second is a heading. The third is spoken and captioned. The fourth controls speed from 0.75 to 1.30. The last references a verified HTTPS URL in sources. Use short, natural clauses. A pronounce dictionary can expand individual tokens for speech. Check the resulting caption times because phoneme groups and printed words can differ. Voice accepts a Kokoro ID or a weighted blend such as am_michael:0.8,am_eric:0.2.
+1. Run `python new_film.py "Your question"`. It protects existing episodes. Fill the lesson and replace the unfinished test geometry in scenes.py. See [the production guide](PRODUCTION.md).
+2. Run `python preflight.py episodes/SLUG/lesson.json` to validate fields, source links, speaker keys and the scene entry point. Review external Python before executing it.
+3. Run make.py for the preview. Inspect the frames, listen to the voices, fix the scene and repeat. Use cinema.py directly only with unchanged narration and timing.
+4. Render with --full. Use `python verify.py episodes/SLUG` and `python audit.py episodes/SLUG/build/video.mp4` for independent checks. Read the source notes and watch the action in real time.
 
-The stage is 1080 × 1920. Stage.t is elapsed seconds and progress runs from 0 to 1 for the current beat. Stage.d is a Pillow drawing context. See art.py for reusable primitives. Add as many scenes as the explanation needs. The final frame count follows the recorded samples and pauses. Keep foreground action in the middle, above the captions. Preview and adjust pacing before delivery.
+The reference was rendered on Linux with Mesa llvmpipe. Other platforms have not been tested. Visual plausibility, understanding, pronunciation, collisions and factual accuracy still require human review. The character uses a simple jaw envelope rather than phoneme-specific lip poses.
 
-## Origin and dependencies
-
-Adapted from [Flash Studio](https://github.com/Nileshparmar835/fictional-funicular/tree/97e2b33427c381455617476b348e61a3a5104bbb). Retains its ONNX timing helper, adapted voice synthesis, Kokoro v1 INT8 model, voice pack and Open Sans ExtraBold with the supplied notices in models and assets. The film archive, mystery-specific direction and previous episodes are excluded. The new illustration and production pipeline targets educational shorts. Keep the pinned Kokoro graph with duration_graph.py because the helper relies on its internal timing output.
-
-The bundled demo is 56 seconds. Review details are in demo/QA.md.
+The [original AWS project](AWS-Guide.md) remains available. Existing lessons without the cinema renderer use its 2D path. This is a rework of [Flash Studio](https://github.com/Nileshparmar835/fictional-funicular) with its local ONNX timing engine, voice assets and Open Sans font. See models and assets for the accompanying notices.

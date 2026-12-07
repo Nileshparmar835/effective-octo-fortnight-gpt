@@ -1,8 +1,10 @@
 ---
 name: narrate-lesson
-description: Direct expressive local Kokoro delivery and pronunciation.
+description: Direct two local Kokoro performances and time mouth movement.
 ---
 
 # Narrate Lesson
 
-Use am_michael as a warm baseline. Compare short takes around 0.98 for a new concept and 1.05 for a familiar action. Use punctuation for breaths, an upward question and a settled conclusion. Put abbreviations in pronounce with their spoken expansion and keep display spelling in the script. Check the first question, longest sentence, acronym and ending by ear where audio playback is available. Correct rushed words by simplifying the sentence first. Read build/VoiceReport.txt. Leave an audible pause before a new scale or concept.
+Set voice for the narrator and actors keyed by unique shot IDs for on-camera speech. The fridge uses am_michael:0.76,am_eric:0.24 for explanation and am_puck:0.72,am_michael:0.28 for Max. Keep the character consistent. Use a slower thinking question around 0.94, an easy explanation near 1.0 and a quick recognition near 1.06. Tune by listening. Use short sentences, pauses and natural emphasis. Avoid ominous delivery or whispering. Mark single-token pronunciations in pronounce.
+
+Run python narrate.py episodes/SLUG/lesson.json after model setup. Inspect VoiceReport.txt and words.json. Check the actual WAV where audio playback is available. Align actions with (cue start minus beat start) divided by beat duration. Never estimate the final duration from word count. Repair mispronounced words before the full render.

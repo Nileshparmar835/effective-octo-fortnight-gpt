@@ -1,8 +1,8 @@
 ---
 name: direct-character
-description: Choose and animate a consistent character or guide.
+description: Animate a 3D human learner with coherent acting.
 ---
 
 # Direct Character
 
-Choose the learner, operator or traveling object as the viewpoint. Keep a tiny model sheet in storyboard.md with silhouette, palette, size, two expressions and gaze target. Use Stage.bot for a curious guide, or draw a custom character with anchored hands and feet. Anticipate a tap, make contact, show the result and settle. Use a blink or head tilt on a question. Move the guide out of the way during technical cutaways. Do not imply the guide performs automatic processes.
+Read actor.py. max_rig takes stage, seconds, world root position, torso yaw, head yaw and two world hand targets. Angles are radians. Limit expressions to one clear thought per beat. Set gaze first, then move the head, then act. Animate approach, grasp, release and recovery. Keep a consistent hairstyle and outfit across cuts. If a new cast is needed derive an episode-local rig with matching joint conventions. For first-person rows pass the measured talk envelope to the mouth. For outside narration keep the mouth at rest. The envelope models jaw movement, not individual phonemes. Leave a silent beat for recognition and finish with a visible reaction.

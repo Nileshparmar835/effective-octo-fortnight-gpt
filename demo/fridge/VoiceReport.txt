@@ -1,0 +1,13 @@
+01 1            explain  speed 1.07 pause 0.24 voice am_michael:0.76,am_eric:0.24  1.86s  3.2 w/s
+02 2            explain  speed 1.06 pause 0.24 voice am_michael:0.76,am_eric:0.24  2.04s  3.9 w/s
+03 3            explain  speed 1.01 pause 0.24 voice am_michael:0.76,am_eric:0.24  3.68s  3.3 w/s
+04 4            explain  speed 0.94 pause 0.43 voice am_puck:0.72,am_michael:0.28  3.70s  3.2 w/s
+05 5            explain  speed 1.02 pause 0.24 voice am_michael:0.76,am_eric:0.24  3.34s  3.6 w/s
+06 6            explain  speed 0.99 pause 0.24 voice am_michael:0.76,am_eric:0.24  7.72s  2.6 w/s
+07 7            explain  speed 1.06 pause 0.24 voice am_michael:0.76,am_eric:0.24  4.63s  3.2 w/s
+08 8            explain  speed 1.04 pause 0.24 voice am_michael:0.76,am_eric:0.24  6.76s  3.3 w/s
+09 9            explain  speed 1.01 pause 0.24 voice am_michael:0.76,am_eric:0.24  6.37s  3.1 w/s
+10 10           explain  speed 1.09 pause 0.24 voice am_michael:0.76,am_eric:0.24  2.60s  3.5 w/s
+11 11           explain  speed 1.02 pause 0.24 voice am_puck:0.72,am_michael:0.28  2.41s  3.3 w/s
+12 12           final    speed 0.96 pause 1.25 voice am_puck:0.72,am_michael:0.28  2.94s  4.1 w/s
+total 52.11s, speed std 0.043

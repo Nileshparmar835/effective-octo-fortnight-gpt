@@ -1,8 +1,8 @@
 ---
 name: mix-lesson
-description: Mix a light original music bed and educational sound cues.
+description: Design soft original music, foley and dialogue-first sound.
 ---
 
 # Mix Lesson
 
-Review render.mix. Use soft notes and brief cues only where a transition clarifies the lesson. Avoid suspense drones, jump sounds or a busy rhythm. Reduce the note amplitudes for a dense passage. Keep the dry narration and mixed track. Check speech intelligibility on a phone speaker when possible. Measure integrated loudness and true peak with ffmpeg -i video.mp4 -af ebur128=peak=true -f null - and inspect the summary. Aim near -16 LUFS and below -1 dBTP.
+Read render.mix and cinema.soundtrack. The base layer is procedurally generated. Adapt the event cues to the episode using scene keys and normalized action times. Place footsteps at footfalls and impact at contact, use a gentle transition into the thought and save the brightest chord for recognition. Remove cues that belong to another lesson. Inspect the dry and mixed WAV. A listener should understand the whole explanation on a phone with the screen off. The encoder targets -16 LUFS and -1.6 dBTP. Run audit.py on the actual MP4 and correct any clipped peaks. Do not claim an ear check unless performed.

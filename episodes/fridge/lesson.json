@@ -1,0 +1,100 @@
+{
+  "title": "Where did the heat go?",
+  "voice": "am_michael:0.76,am_eric:0.24",
+  "sources": {
+    "cycle": "https://www.danfoss.com/en/about-danfoss/our-businesses/cooling/the-fridge-how-it-works/",
+    "soup": "https://ask.fsis.usda.gov/article/Can-you-put-hot-food-in-the-refrigerator"
+  },
+  "scenes": [
+    [
+      "walk",
+      "Dinner",
+      "Max had just made tomato soup.",
+      1.07,
+      "soup"
+    ],
+    [
+      "place",
+      "One bowl",
+      "He slid a small bowl into the fridge.",
+      1.06,
+      "soup"
+    ],
+    [
+      "wonder",
+      "A warm surprise",
+      "Then he noticed something weird. The back of the fridge felt warm.",
+      1.01,
+      "cycle"
+    ],
+    [
+      "think",
+      "Wait a second",
+      "Wait. If my soup gets cold\u2026 where does all that heat go?",
+      0.94,
+      "cycle"
+    ],
+    [
+      "air",
+      "Inside the fridge",
+      "Picture the heat leaving the soup and warming the air around it.",
+      1.02,
+      "cycle"
+    ],
+    [
+      "boil",
+      "Evaporator",
+      "That air passes over a cold coil. Inside, a fluid called refrigerant absorbs the heat and boils into a gas.",
+      0.99,
+      "cycle"
+    ],
+    [
+      "compress",
+      "Compressor",
+      "A little electric pump squeezes the gas. That makes it even hotter than the kitchen.",
+      1.06,
+      "cycle"
+    ],
+    [
+      "release",
+      "Condenser",
+      "Now the hot gas flows through coils on the back. Heat escapes into the room, and the gas turns back into liquid.",
+      1.04,
+      "cycle"
+    ],
+    [
+      "drop",
+      "Capillary tube",
+      "The liquid squeezes through a tiny tube. Its pressure drops, some of it boils, and the mixture gets cold again.",
+      1.01,
+      "cycle"
+    ],
+    [
+      "loop",
+      "The cooling loop",
+      "Around it goes, carrying more heat out each time.",
+      1.09,
+      "cycle"
+    ],
+    [
+      "realize",
+      "Later",
+      "Oh! So that's why the back feels warm!",
+      1.02,
+      "cycle"
+    ],
+    [
+      "end",
+      "Mystery solved",
+      "The heat from my soup ended up right here, in my kitchen.",
+      0.96,
+      "cycle"
+    ]
+  ],
+  "actors": {
+    "think": "am_puck:0.72,am_michael:0.28",
+    "realize": "am_puck:0.72,am_michael:0.28",
+    "end": "am_puck:0.72,am_michael:0.28"
+  },
+  "renderer": "cinema"
+}
