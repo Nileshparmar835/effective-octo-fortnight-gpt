@@ -36,6 +36,12 @@ def soundtrack(out, beats, rows):
         a = b["start"]
         dt = b["speech_end"] - a + b["pause"]
         key = rows[i][0]
+        if key == "race":
+            sound(a + dt * 0.47, 1050, 0.31, 0.033, -450)
+            sound(a + dt * 0.87, 675, 0.31, 0.042, 630)
+        if key == "answer":
+            sound(a + 0.14, 659, 0.45, 0.019)
+            sound(a + 0.3, 988, 0.56, 0.021)
         if key == "walk":
             for j in range(4):
                 sound(a + 0.18 + 0.46 * j, 97, 0.15, 0.052, -140, 0.06)
@@ -60,6 +66,9 @@ def film(path, full=False):
     out = path.parent / "build"
     spec = json.loads(path.read_text(encoding="utf8"))
     rows = spec["scenes"]
+    import direction
+
+    plan = direction.read(path, spec)
     m = importlib.util.spec_from_file_location("filmshots", path.with_name("scenes.py"))
     scene = importlib.util.module_from_spec(m)
     m.loader.exec_module(scene)
@@ -68,6 +77,8 @@ def film(path, full=False):
     ]
     starts = [b["start"] for b in beats]
     ends = starts[1:] + [beats[-1]["speech_end"] + beats[-1]["pause"]]
+    if plan:
+        direction.timed_script(out, spec, plan, beats, ends, words)
     cues = captions(words, beats, rows, spec.get("pronounce"))
     if not all(a < b for a, b, _ in cues):
         raise ValueError("Repair caption alignment before encoding")
@@ -88,7 +99,16 @@ def film(path, full=False):
         p = (t - starts[i]) / (ends[i] - starts[i])
         voice = y[max(0, int(sr * (t - 0.022))) : int(sr * (t + 0.031))]
         mouth = min(1, float(np.mean(abs(voice))) * 14) if len(voice) else 0.0
+        if plan:
+            shot = plan["shots"][rows[i][0]]
+            stage.light = shot.get("light", plan["sets"][shot["set"]]["light"])
+            stage.assets = plan["assets"]
+            stage.camera = direction.camera(shot, p)
+            stage.direction = shot
         im = scene.shot(stage, rows[i][0], p, t, mouth)
+        if im.size != (1080, 1920) or im.mode != "RGB":
+            raise ValueError("Shot must return 1080x1920 RGB")
+
         for a, b, line in cues:
             if a <= t < b:
                 d = ImageDraw.Draw(im)
@@ -99,10 +119,21 @@ def film(path, full=False):
                     (
                         540,
                         (
-                            1645
-                            if rows[i][0]
-                            in ("air", "boil", "compress", "release", "drop", "loop")
-                            else 1510
+                            shot["caption_y"]
+                            if plan
+                            else (
+                                1645
+                                if rows[i][0]
+                                in (
+                                    "air",
+                                    "boil",
+                                    "compress",
+                                    "release",
+                                    "drop",
+                                    "loop",
+                                )
+                                else 1510
+                            )
                         ),
                     ),
                     line,
@@ -186,6 +217,11 @@ def film(path, full=False):
 
     audit(temp)
     verify(path.parent, temp)
+    if plan:
+        from critic import inspect
+
+        for warning in inspect(path.parent, temp):
+            print(warning)
     temp.replace(out / "video.mp4")
 
 

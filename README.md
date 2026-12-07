@@ -2,6 +2,20 @@
 
 A curious person, a real-world clue and a trip inside the mechanism. This studio creates vertical 3D educational films locally with Python, ModernGL, Kokoro and FFmpeg.
 
+## New production example
+
+**[Watch the sealed-can Short](demo/drops/Sealed-Can.mp4)** · [Complete timed script](demo/drops/script.md) · [Hook workshop](episodes/drops/hooks.md) · [Decoded review frames](demo/drops/review.jpg) · [Direction plan](episodes/drops/direction.json)
+
+![Max compares a chilled and a room-temperature can](demo/drops/preview.jpg)
+
+The studio now has 23 Claude skills. Run `/complete-script Why does a cold can get wet?` for script development, or use `/direct-education` with your topic for the complete film. The [production contract](DIRECTION.md) covers camera moves, light direction, caption placement, asset state checks and encoded-frame review.
+
+    python -m unittest discover
+    python make.py episodes/drops/lesson.json
+    python make.py episodes/drops/lesson.json --full
+
+## Earlier example
+
 **[Watch the refrigerator demo](demo/fridge/Fridge.mp4)** · [Storyboard](episodes/fridge/storyboard.md) · [Sources](episodes/fridge/research.md) · [Production checks](demo/fridge/audit.json)
 
 ![Twelve frames of Max and his refrigerator](demo/fridge/preview.jpg)

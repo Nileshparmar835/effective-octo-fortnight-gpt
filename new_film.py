@@ -23,11 +23,17 @@ def create(title, base=Path("episodes")):
     ]
     spec = dict(
         renderer="cinema",
+        production="direction.json",
         title=title,
         voice="am_michael:0.76,am_eric:0.24",
         actors={"question": "am_puck", "return": "am_puck"},
         sources={"primary": "ADD_VERIFIED_URL"},
         scenes=rows,
+    )
+    from direction import scaffold
+
+    (folder / "direction.json").write_text(
+        json.dumps(scaffold(spec), indent=2), encoding="utf8"
     )
     (folder / "lesson.json").write_text(json.dumps(spec, indent=2), encoding="utf8")
     (folder / "scenes.py").write_text(
@@ -38,12 +44,12 @@ def shot(s,key,p,t,talk):
     # UNFINISHED_SHOT: replace the test object with a topic-specific mechanism.
     if key in ('inside','change'):
         s.box((0,0,0),(1.4,1.4,1.4),'27B4C0',rot(.2,t*.4))
-        return s.shoot(V(1,1,5),V(0,0,0))
+        return s.shoot(*s.camera)
     s.box((0,-.07,0),(9,.14,9),'E6B67E')
     max_rig(s,t,(0,0,0),0,.18*sin(t),[(-.52,1.1,.16),(.54,1.21+.35*ease(p),.31)],
             question=float(key=='question'),smile=float(key=='return'),
             talk=talk if key in ('question','return') else 0)
-    return s.shoot(V(.6-p,1.85,6.1-.5*ease(p)),V(0,1.43,0),40,'FEDDAA')
+    return s.shoot(*s.camera,bg='FEDDAA')
 """,
         encoding="utf8",
     )

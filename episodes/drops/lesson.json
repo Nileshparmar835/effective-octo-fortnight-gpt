@@ -1,0 +1,72 @@
+{
+  "renderer": "cinema",
+  "production": "direction.json",
+  "title": "Why is my sealed can sweating?",
+  "voice": "am_michael:0.76,am_eric:0.24",
+  "actors": {
+    "hook": "am_puck",
+    "compare": "am_puck",
+    "answer": "am_puck"
+  },
+  "sources": {
+    "water": "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle"
+  },
+  "scenes": [
+    [
+      "hook",
+      "Sealed",
+      "I haven't even opened this can. Where'd that drop come from?",
+      1.03,
+      "water"
+    ],
+    [
+      "compare",
+      "Two cans",
+      "Same soda. Same table. Why is only the cold one wet?",
+      1.01,
+      "water"
+    ],
+    [
+      "air",
+      "Look closer",
+      "Max was looking inside the can. The answer was floating all around him.",
+      1.08,
+      "water"
+    ],
+    [
+      "vapor",
+      "Invisible water",
+      "Air carries invisible water vapor.",
+      0.94,
+      "water"
+    ],
+    [
+      "cool",
+      "The cold surface",
+      "The chilly metal cools the surrounding air.",
+      0.93,
+      "water"
+    ],
+    [
+      "bead",
+      "Condensation",
+      "When that air gets cold enough, some vapor turns into liquid on the can. That's condensation.",
+      0.98,
+      "water"
+    ],
+    [
+      "race",
+      "Watch the drop",
+      "Tiny beads join up. One gets heavy enough to slide.",
+      1.06,
+      "water"
+    ],
+    [
+      "answer",
+      "Back at the table",
+      "Wait. That's not soda. That's water from the air!",
+      0.96,
+      "water"
+    ]
+  ]
+}
