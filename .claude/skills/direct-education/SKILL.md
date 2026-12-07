@@ -1,16 +1,17 @@
 ---
 name: direct-education
-description: Produce a complete 3D educational short from a viewer question.
+description: Create a full character-led educational Short from a topic through verified local export.
 ---
 
-# Direct Education
+# Direct education
 
-Use $ARGUMENTS as the question. Default to a character-led film. Run python new_film.py "Topic" once. Work only in the new folder. Read the implementation in episodes/fridge and the modules below before editing. Keep an existing episode safe.
+Use $ARGUMENTS as the question. Read the named project skills at .claude/skills/NAME/SKILL.md at each step. Keep the earlier episodes intact. Run python new_film.py "Topic" once. Inspect episodes/drops as the production example. Use the actual subject to choose new locations, characters and mechanisms.
 
-1. Use research-lesson and write-explainer to establish evidence and write the lines.
-2. Use design-elements, direct-character and storyboard-lesson. Show the script and numbered shots.
-3. Apply stage-contact, mind-cutaway and animate-lesson to implement real geometry and action in scenes.py.
-4. Use narrate-lesson and mix-lesson. Run python make.py episodes/SLUG/lesson.json. Show build/preview.jpg and review build/motion.jpg, including entries and exits.
-5. Use review-lesson and repair-film. Fix, rebuild and deliver the actual MP4, preview and any important limitations. Keep working after preview unless asked for an approval stop.
+1. Apply research-lesson, shorts-hook, write-explainer and complete-script. Save research.md, hooks.md, lesson.json and direction.json. Show the entire spoken script and intended ending.
+2. Apply environment-director, design-elements, asset-generator and character-consistency. Choose the physical room, props, scale, shared actor and voice. Record stable names in the production plan.
+3. Apply storyboard-lesson, cinematography and lighting-director. Show numbered shots. Assign one camera move, cue, light source and visible result per shot.
+4. Apply direct-character, physics-director, stage-contact, mind-cutaway and animate-lesson. Replace the scaffold with original working geometry. Use stage.assets, stage.camera and stage.direction. Apply visual-continuity across every edit and imagined view.
+5. Apply narrate-lesson and mix-lesson. Run python make.py episodes/SLUG/lesson.json. Inspect build/script.md, preview.jpg and motion.jpg. Present the preview and repair problems. Continue unless the user explicitly requested a review stop.
+6. Run the same build with --full. Apply animation-critic, review-lesson and repair-film. Inspect the encoded review sheet and write review.md. Return the MP4, complete script, evidence and review limitations.
 
-Do not substitute the example with different labels. A refrigerator, router and bicycle each need different sets, mechanisms, sounds and body actions. Choose length from the explanation. Retain the legacy 2D route only when explicitly requested.
+Treat every hook score as editorial. A compelling opening must deliver a truthful answer. Avoid a fixed runtime, horror beats, manipulative claims and guaranteed view counts.

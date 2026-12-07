@@ -1,0 +1,14 @@
+---
+name: complete-script
+description: Write a full original English Shorts script with dialogue, evidence, shots, sound, timing and a payoff.
+---
+
+# Complete Script
+
+Treat $ARGUMENTS as the topic. Use research-lesson first. Identify one viewer, one misconception and the exact sentence the viewer should be able to explain. Decide what the first frame proves. Run shorts-hook and choose one opening before writing the rest.
+
+Write the entire spoken script, including the last line. Open on a visible puzzle. Give the learner a short personal reaction. Show a comparison or prediction that separates plausible explanations. Enter a close-up or thought model. Show cause, change and observable effect in that order. Introduce technical vocabulary once its meaning is visible. Return to the first clue and let the learner answer in their own words. Avoid a generic introduction, fake urgency, unsupported superlatives and a forced subscription request.
+
+For every scene write the exact words, speaker, acting intention, source key, visible action, trigger word, camera, sound cue and resulting state. Keep one main idea per breath. Give pauses room. Use plain contractions and varied sentence lengths. Read aloud and cut any line the image already explains fully. Choose duration from the mechanism. To shorten, remove repetition before increasing speech speed.
+
+Write lesson.json and direction.json together. Use unique shot IDs, stable actor overrides and cue words that occur in the corresponding spoken line. Provide audience, question, answer, payoff, cover and three hooks with the chosen line first. Include every scene in the same order. Run python make.py episodes/SLUG/lesson.json and inspect build/script.md for measured seconds, cue timing and rushed delivery. Fix the source and rerun. For a script-only request, present every spoken line plus a numbered visual plan and clearly label timing as estimated if speech was not generated.

@@ -38,6 +38,10 @@ def check(path):
         for node in ast.parse(code).body
     ):
         raise ValueError("Missing shot function")
+    if spec.get("production"):
+        import direction
+
+        direction.read(path, spec)
     return spec
 
 

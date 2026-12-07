@@ -116,9 +116,9 @@ void main(){mat3 M=mat3(u,v,w);P=M*pos+center;N=normalize(transpose(inverse(M))*
 C=tint;S=shine;gl_Position=vp*vec4(P,1.);}
 """
 FS = """#version 330
-in vec3 N,C,P;in float S;uniform vec3 eye;out vec4 color;
+in vec3 N,C,P;in float S;uniform vec3 eye,keyLight;out vec4 color;
 void main(){
-vec3 n=normalize(N);vec3 l=normalize(vec3(-.55,.86,.58));vec3 e=normalize(eye-P);
+vec3 n=normalize(N);vec3 l=normalize(keyLight);vec3 e=normalize(eye-P);
 float key=dot(n,l);float light=smoothstep(-.52,.8,key);
 float rim=pow(1.-max(0.,dot(n,e)),3.)*max(0.,dot(n,normalize(vec3(.7,1.,-.4))));
 vec3 v=C*mix(vec3(.54,.59,.72),vec3(1.14,1.07,.99),light);
@@ -218,6 +218,7 @@ class Stage:
         self.vp = proj @ view
         self.prog["vp"].write(self.vp.T.astype("f4").tobytes())
         self.prog["eye"] = tuple(eye)
+        self.prog["keyLight"] = tuple(getattr(self, "light", (-0.55, 0.86, 0.58)))
         self.f.use()
         self.f.clear(*rgb(bg))
         c.enable(gl.DEPTH_TEST)
