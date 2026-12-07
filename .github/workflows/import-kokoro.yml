@@ -1,0 +1,23 @@
+name: Import verified Kokoro assets once
+on:
+  push:
+    branches: [feature/bundle-kokoro]
+    paths: [.github/workflows/import-kokoro.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'Nileshparmar835/effective-octo-fortnight-gpt'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Copy the two pinned assets and check their SHA-256 digests
+        run: |
+          set -eu
+          python3 fetch_models.py
+          echo '6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb  models/kokoro-v1.0.int8.onnx' | sha256sum --check
+          echo 'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  models/voices-v1.0.bin' | sha256sum --check
+          git add -f models/kokoro-v1.0.int8.onnx models/voices-v1.0.bin
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Bundle Kokoro INT8 and the complete 54-voice pack"
+          git push origin HEAD:refs/heads/feature/bundle-kokoro
