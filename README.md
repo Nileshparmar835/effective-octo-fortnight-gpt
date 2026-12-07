@@ -1,7 +1,7 @@
 # How It Works
 A local animation studio for Claude Code. Start with a question, trace one concrete example, then show the mechanism underneath. The finished example follows a pizza menu from a phone to an EC2 instance and back.
 
-[See all 12 shots](demo/preview.jpg) · [Read the script](episodes/aws/storyboard.md) · [Check the evidence](episodes/aws/research.md)
+[Watch the demo](demo/Who-hosts-AWS.mp4) · [See all 12 shots](demo/preview.jpg) · [Read the script](episodes/aws/storyboard.md) · [Check the evidence](episodes/aws/research.md)
 
 ## Start in Claude Code
 
