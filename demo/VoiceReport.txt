@@ -1,0 +1,13 @@
+01 1            explain  speed 0.99 pause 0.43 voice am_michael  4.01s  3.0 w/s
+02 2            explain  speed 1.05 pause 0.43 voice am_michael  2.66s  3.4 w/s
+03 3            explain  speed 0.97 pause 0.24 voice am_michael  4.46s  2.5 w/s
+04 4            explain  speed 1.06 pause 0.24 voice am_michael  3.52s  3.1 w/s
+05 5            explain  speed 1.04 pause 0.24 voice am_michael  2.52s  3.2 w/s
+06 6            explain  speed 1.01 pause 0.24 voice am_michael  5.98s  3.0 w/s
+07 7            explain  speed 0.98 pause 0.24 voice am_michael  3.54s  2.5 w/s
+08 8            explain  speed 1.00 pause 0.24 voice am_michael  4.26s  2.6 w/s
+09 9            explain  speed 1.02 pause 0.24 voice am_michael  4.73s  2.8 w/s
+10 10           explain  speed 1.04 pause 0.24 voice am_michael  5.22s  2.7 w/s
+11 11           explain  speed 1.06 pause 0.24 voice am_michael  3.10s  3.2 w/s
+12 12           final    speed 0.99 pause 1.25 voice am_michael  7.74s  2.8 w/s
+total 56.00s, speed std 0.031

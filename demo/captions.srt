@@ -1,0 +1,160 @@
+1
+00:00:00,087 --> 00:00:01,537
+If AWS hosts your
+
+2
+00:00:01,537 --> 00:00:02,487
+website…
+
+3
+00:00:02,487 --> 00:00:04,133
+who hosts AWS?
+
+4
+00:00:04,517 --> 00:00:05,492
+Is there another cloud
+
+5
+00:00:05,492 --> 00:00:06,617
+up there, hosting that
+
+6
+00:00:06,617 --> 00:00:07,222
+one?
+
+7
+00:00:07,633 --> 00:00:09,833
+Well, AWS runs the
+
+8
+00:00:09,833 --> 00:00:11,258
+physical computers behind
+
+9
+00:00:11,258 --> 00:00:12,109
+its cloud.
+
+10
+00:00:12,330 --> 00:00:13,055
+Say you tap the
+
+11
+00:00:13,055 --> 00:00:14,405
+menu on your favorite
+
+12
+00:00:14,405 --> 00:00:15,868
+pizza place’s website.
+
+13
+00:00:16,058 --> 00:00:17,083
+Your phone sends a
+
+14
+00:00:17,083 --> 00:00:18,629
+request over the internet.
+
+15
+00:00:18,814 --> 00:00:20,114
+In our example, the
+
+16
+00:00:20,114 --> 00:00:21,388
+restaurant runs its site
+
+17
+00:00:21,388 --> 00:00:22,614
+on a virtual server
+
+18
+00:00:22,614 --> 00:00:24,845
+called an EC2 instance.
+
+19
+00:00:25,084 --> 00:00:26,210
+Virtual sounds a bit
+
+20
+00:00:26,210 --> 00:00:27,410
+like magic.
+
+21
+00:00:27,410 --> 00:00:28,623
+But look underneath.
+
+22
+00:00:28,799 --> 00:00:30,324
+The software gets processing
+
+23
+00:00:30,324 --> 00:00:31,974
+power and memory from
+
+24
+00:00:31,974 --> 00:00:33,120
+a real machine.
+
+25
+00:00:33,329 --> 00:00:34,654
+Now zoom out.
+
+26
+00:00:34,654 --> 00:00:35,654
+That machine sits in
+
+27
+00:00:35,654 --> 00:00:37,429
+a rack, alongside dozens
+
+28
+00:00:37,429 --> 00:00:38,085
+of others.
+
+29
+00:00:38,281 --> 00:00:39,856
+Inside the data center,
+
+30
+00:00:39,856 --> 00:00:41,156
+power keeps the machines
+
+31
+00:00:41,156 --> 00:00:42,406
+running, and cooling
+
+32
+00:00:42,406 --> 00:00:43,544
+carries heat away.
+
+33
+00:00:43,716 --> 00:00:44,716
+The website sends the
+
+34
+00:00:44,716 --> 00:00:45,766
+menu back.
+
+35
+00:00:45,766 --> 00:00:46,885
+And there’s your pizza!
+
+36
+00:00:47,107 --> 00:00:49,025
+So who hosts AWS?
+
+37
+00:00:49,082 --> 00:00:51,201
+AWS runs the hardware.
+
+38
+00:00:51,257 --> 00:00:52,982
+The pizza shop rents
+
+39
+00:00:52,982 --> 00:00:53,657
+a little of its
+
+40
+00:00:53,657 --> 00:00:54,866
+computing power.
+
