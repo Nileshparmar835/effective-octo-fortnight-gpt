@@ -37,7 +37,7 @@ Use Python 3.12 with FFmpeg and ffprobe on PATH, including libx264 and AAC. For 
     python -m pip install -r requirements.txt
     python fetch_models.py
 
-On Linux or macOS activate with `source .venv/bin/activate`. The two [Kokoro assets already hosted on GitHub](https://github.com/Nileshparmar835/fictional-funicular/tree/97e2b33427c381455617476b348e61a3a5104bbb/project/models) are pinned to the parent repository commit. The downloader verifies SHA-256 and safely reuses a local copy. For a machine without internet, copy the two model files into models/ and install dependencies from an offline wheel cache. Synthesis, rendering, scoring and QA make no service calls once assets are present.
+On Linux or macOS activate with `source .venv/bin/activate`. Both the [Kokoro INT8 model and all 54 voices](models/) ship with the repository. The existing command `python fetch_models.py` checks the local files against SHA-256 digests without accessing the network. Once dependencies are installed, speech and rendering work offline.
 
 ## Rebuild the refrigerator film
 
