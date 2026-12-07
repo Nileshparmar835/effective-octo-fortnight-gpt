@@ -1,0 +1,23 @@
+{
+ "title":"Who hosts AWS?",
+ "voice":"am_michael",
+ "sources":{
+ "physical":"https://aws.amazon.com/compliance/shared-responsibility-model/",
+ "power":"https://aws.amazon.com/trust-center/data-center/infrastructure-layer/",
+ "racks":"https://aws.amazon.com/sustainability/data-centers/",
+ "vm":"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Instances.html"
+ },
+ "scenes":[
+ ["ask","Who hosts AWS?","If AWS hosts your website… who hosts AWS?",0.99,"physical"],
+ ["cloud","Another cloud?","Is there another cloud up there, hosting that one?",1.05,"physical"],
+ ["rack","Meet the hardware","Well, AWS runs the physical computers behind its cloud.",0.97,"physical"],
+ ["tap","One little tap","Say you tap the menu on your favorite pizza place’s website.",1.06,"vm"],
+ ["send","Get the menu","Your phone sends a request over the internet.",1.04,"vm"],
+ ["virtual","A virtual server","In our example, the restaurant runs its site on a virtual server called an EC2 instance.",1.01,"vm"],
+ ["chip","Inside the machine","Virtual sounds a bit like magic. But look underneath.",0.98,"vm"],
+ ["allocate","Real resources","The software gets processing power and memory from a real machine.",1.0,"vm"],
+ ["rows","A data center","Now zoom out. That machine sits in a rack, alongside dozens of others.",1.02,"racks"],
+ ["facility","Keeping it running","Inside the data center, power keeps the machines running, and cooling carries heat away.",1.04,"power"],
+ ["returning","Back to your phone","The website sends the menu back. And there’s your pizza!",1.06,"vm"],
+ ["recap","Who hosts AWS?","So who hosts AWS? AWS runs the hardware. The pizza shop rents a little of its computing power.",0.99,"physical"]
+ ]}
