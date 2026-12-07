@@ -22,7 +22,7 @@ Use Python 3.12, FFmpeg and ffprobe on PATH with libx264 and AAC support. From t
     python make.py episodes/aws/lesson.json
     python make.py episodes/aws/lesson.json --full
 
-On macOS or Linux activate with `source .venv/bin/activate`. Install espeak-ng if the phonemizer reports a missing library. The model setup downloads two files from the source repository at the pinned commit and verifies SHA-256 before use. Subsequent rendering is offline. The first make.py command generates narration, timing, captions and a preview. The full build regenerates narration, encodes MP4 and checks both streams, captions and timing. Results live in episodes/aws/build. To reuse unchanged narration after drawing edits run `python render.py episodes/aws/lesson.json --full` followed by `python verify.py episodes/aws`.
+On macOS or Linux activate with `source .venv/bin/activate`. Install espeak-ng if the phonemizer reports a missing library. The setup checks the SHA-256 digests of the two bundled files offline. Subsequent rendering is offline. The first make.py command generates narration, timing, captions and a preview. The full build regenerates narration, encodes MP4 and checks both streams, captions and timing. Results live in episodes/aws/build. To reuse unchanged narration after drawing edits run `python render.py episodes/aws/lesson.json --full` followed by `python verify.py episodes/aws`.
 
 ## Make another lesson
 
