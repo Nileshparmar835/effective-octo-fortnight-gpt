@@ -21,10 +21,16 @@ def prepare(path):
         beats.append(
             dict(
                 id=str(i + 1),
+                voice=lesson.get("actors", {}).get(key, lesson["voice"]),
+                gap=0.22 if key in lesson.get("actors", {}) else 0.14,
                 spoken=spoken,
                 speed=speed,
                 delivery="final" if last else "explain",
-                contour="fall" if last else None,
+                contour=(
+                    "fall"
+                    if last
+                    else "build" if key in lesson.get("actors", {}) else None
+                ),
                 pause=1.25 if last else 0.43 if line.endswith("?") else 0.24,
             )
         )

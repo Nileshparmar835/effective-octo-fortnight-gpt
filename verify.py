@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 
 
-def verify(folder):
+def verify(folder, candidate=None):
     out = folder / "build"
-    mp4 = out / "video.mp4"
+    mp4 = candidate or out / "video.mp4"
     probe = json.loads(
         subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(mp4)]
