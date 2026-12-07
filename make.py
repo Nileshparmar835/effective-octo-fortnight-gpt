@@ -14,13 +14,24 @@ def main():
 
     import json
 
-    if json.loads(args.lesson.read_text(encoding="utf8")).get("renderer") == "cinema":
+    spec = json.loads(args.lesson.read_text(encoding="utf8"))
+    provider = spec.get("provider", "kokoro")
+    if provider not in {"kokoro", "elevenlabs-connector"}:
+        parser.error("Unknown speech provider")
+    if provider == "elevenlabs-connector" and spec.get("renderer") != "cinema":
+        parser.error("Use the cinema renderer for Bunty")
+    if spec.get("renderer") == "cinema":
         from preflight import check
         from cinema import film
 
         check(args.lesson)
-        fetch()
-        prepare(args.lesson)
+        if provider == "elevenlabs-connector":
+            from bunty import prepare as import_takes
+
+            import_takes(args.lesson)
+        else:
+            fetch()
+            prepare(args.lesson)
         film(args.lesson, args.full)
         return
     fetch()

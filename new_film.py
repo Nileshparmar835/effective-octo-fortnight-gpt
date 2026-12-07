@@ -4,7 +4,7 @@ import json, re, sys
 from pathlib import Path
 
 
-def create(title, base=Path("episodes")):
+def create(title, base=Path("episodes"), bunty=False):
     slug = re.sub("[^a-z0-9]+", "-", title.lower()).strip("-")
     if not slug:
         raise ValueError("Give the episode a title")
@@ -30,6 +30,19 @@ def create(title, base=Path("episodes")):
         sources={"primary": "ADD_VERIFIED_URL"},
         scenes=rows,
     )
+    if bunty:
+        from bunty import BUNTY, PROVIDER
+
+        spec.update(
+            provider=PROVIDER,
+            voice=BUNTY,
+            model_id="eleven_v3",
+            actors={key: BUNTY for key in spec["actors"]},
+            performance={
+                row[0]: {"tag": "curious" if row[0] == "question" else ""}
+                for row in rows
+            },
+        )
     from direction import scaffold
 
     (folder / "direction.json").write_text(
@@ -57,4 +70,7 @@ def shot(s,key,p,t,talk):
 
 
 if __name__ == "__main__":
-    create(" ".join(sys.argv[1:]))
+    create(
+        " ".join(x for x in sys.argv[1:] if x != "--bunty"),
+        bunty="--bunty" in sys.argv[1:],
+    )

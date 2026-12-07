@@ -1,9 +1,11 @@
 ---
 name: narrate-lesson
-description: Direct two local Kokoro performances and time mouth movement.
+description: Direct friendly speech with Kokoro or the Bunty connector and time mouth movement.
 ---
 
 # Narrate Lesson
+
+For Bunty or ElevenLabs requests, apply .claude/skills/bunty-hinglish/SKILL.md first. Use python new_film.py --bunty "Topic" when creating the episode. Write natural, warm Hinglish unless the user requests another language. For scripts only, stop before any speech request. Otherwise generate and import connector takes before implementing animation timing. Skip Kokoro-specific voice settings on this path. Keep the same speaker identity and clean Roman captions.
 
 Set voice for the narrator and actors keyed by unique shot IDs for on-camera speech. The fridge uses am_michael:0.76,am_eric:0.24 for explanation and am_puck:0.72,am_michael:0.28 for Max. Keep the character consistent. Use a slower thinking question around 0.94, an easy explanation near 1.0 and a quick recognition near 1.06. Tune by listening. Use short sentences, pauses and natural emphasis. Avoid ominous delivery or whispering. Mark single-token pronunciations in pronounce.
 

@@ -10,6 +10,10 @@ def check(path):
     for program in ("ffmpeg", "ffprobe"):
         if not shutil.which(program):
             raise FileNotFoundError(f"Install {program} and add it to PATH")
+    if spec.get("provider") == "elevenlabs-connector":
+        from bunty import requests
+
+        requests(spec)
     rows = spec["scenes"]
     if not rows or not spec["voice"].strip():
         raise ValueError("Missing narration or scenes")

@@ -4,6 +4,8 @@ from pathlib import Path
 
 def prepare(path):
     lesson = json.loads(path.read_text(encoding="utf8"))
+    if lesson.get("provider", "kokoro") != "kokoro":
+        raise ValueError("Use bunty.py --import-audio or make.py for connector takes")
     beats = []
     for i, (key, title, line, speed, ref) in enumerate(lesson["scenes"]):
         if not (

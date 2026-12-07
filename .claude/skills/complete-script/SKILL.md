@@ -1,9 +1,11 @@
 ---
 name: complete-script
-description: Write a full original English Shorts script with dialogue, evidence, shots, sound, timing and a payoff.
+description: Write a full original English or Hinglish Shorts script with dialogue, evidence, shots, sound, timing and a payoff.
 ---
 
 # Complete Script
+
+For Bunty or ElevenLabs requests, apply .claude/skills/bunty-hinglish/SKILL.md first. Use python new_film.py --bunty "Topic" when creating the episode. Write natural, warm Hinglish unless the user requests another language. For scripts only, stop before any speech request. Otherwise generate and import connector takes before implementing animation timing. Skip Kokoro-specific voice settings on this path. Keep the same speaker identity and clean Roman captions.
 
 Treat $ARGUMENTS as the topic. Use research-lesson first. Identify one viewer, one misconception and the exact sentence the viewer should be able to explain. Decide what the first frame proves. Run shorts-hook and choose one opening before writing the rest.
 
