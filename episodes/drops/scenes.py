@@ -141,7 +141,7 @@ def macro(s, key, p, t):
             drop(s, [0.27, y, 0.34], 0.146)
 
 
-def shot(s, key, p, t, talk):
+def shot(s, key, p, t, talk, labels=None):
     if key in ("hook", "compare", "air", "answer"):
         cafe(s, key, p, t, talk)
     else:
@@ -150,6 +150,10 @@ def shot(s, key, p, t, talk):
     d = ImageDraw.Draw(im)
 
     def text(x, y, txt, size, color="#FFF7DA"):
+        if labels:
+            txt = labels.get(txt, txt)
+            while font(size).getlength(txt) > 950:
+                size -= 1
         d.text(
             (x, y),
             txt,

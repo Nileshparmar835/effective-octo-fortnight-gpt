@@ -1,0 +1,425 @@
+{
+  "audience": "Curious beginners",
+  "question": "Band can pe paani kahaan se aaya?",
+  "answer": "Hawa ka water vapor thande can pe boondein banaata hai.",
+  "payoff": "Match the opening drop and give Max the last word.",
+  "cover": "BAND CAN, PHIR BHI GEELA?",
+  "hooks": [
+    "Arre, maine toh can khola bhi nahi... phir ye paani aaya kahaan se?",
+    "Soda andar hai, par paani baahar kaise?",
+    "Ek hi table pe do cans. Sirf ek geela kyun?"
+  ],
+  "sets": {
+    "cafe": {
+      "description": "A sunny cafe, leafy plant, striped awning and a wood counter.",
+      "light": [
+        -0.6,
+        0.84,
+        0.49
+      ]
+    },
+    "macro": {
+      "description": "Enlarged can wall, dark blue air, illustrative vapor particles.",
+      "light": [
+        0.72,
+        0.42,
+        0.84
+      ]
+    }
+  },
+  "assets": {
+    "Max": {
+      "description": "Orange hoodie, tousled brown hair. Bunty voices the whole story.",
+      "color": "EF5423",
+      "tracked": false
+    },
+    "chilled": {
+      "description": "Sealed teal can with a citrus motif on the right.",
+      "color": "16789A",
+      "tracked": true
+    },
+    "room": {
+      "description": "Same soda at room temperature, left.",
+      "color": "16789A",
+      "tracked": true
+    },
+    "water": {
+      "description": "Blue droplet with white glint.",
+      "color": "65DDF9",
+      "tracked": false
+    },
+    "vapor": {
+      "description": "Invisible vapor shown as pale moving dots.",
+      "color": "C4FCFF",
+      "tracked": false
+    }
+  },
+  "shots": {
+    "hook": {
+      "speaker": "Max",
+      "set": "cafe",
+      "visible": [
+        "Max",
+        "chilled",
+        "water",
+        "room"
+      ],
+      "states": {
+        "chilled": [
+          "wet",
+          "wet"
+        ],
+        "room": [
+          "dry",
+          "dry"
+        ]
+      },
+      "cue": "paani",
+      "action": "Reveal a bead on the sealed can, then Max behind it.",
+      "sound": "Light musical pulse",
+      "caption_y": 1615,
+      "fov": 40,
+      "from": [
+        [
+          0.85,
+          2.23,
+          4.28
+        ],
+        [
+          0.12,
+          1.83,
+          0.35
+        ]
+      ],
+      "to": [
+        [
+          0.27,
+          2.34,
+          4.91
+        ],
+        [
+          0.12,
+          1.83,
+          0.35
+        ]
+      ]
+    },
+    "compare": {
+      "speaker": "Max",
+      "set": "cafe",
+      "visible": [
+        "Max",
+        "room",
+        "chilled",
+        "water"
+      ],
+      "states": {
+        "chilled": [
+          "wet",
+          "wet"
+        ],
+        "room": [
+          "dry",
+          "dry"
+        ]
+      },
+      "cue": "thande",
+      "action": "Compare the two sealed cans without swapping sides.",
+      "sound": "Light musical pulse",
+      "caption_y": 1550,
+      "fov": 40,
+      "from": [
+        [
+          -0.29,
+          2.34,
+          5.42
+        ],
+        [
+          0,
+          1.81,
+          0.35
+        ]
+      ],
+      "to": [
+        [
+          0.3,
+          2.25,
+          4.94
+        ],
+        [
+          0,
+          1.81,
+          0.35
+        ]
+      ]
+    },
+    "air": {
+      "speaker": "Narrator",
+      "set": "cafe",
+      "visible": [
+        "Max",
+        "room",
+        "chilled",
+        "water",
+        "room"
+      ],
+      "states": {
+        "chilled": [
+          "wet",
+          "wet"
+        ],
+        "room": [
+          "dry",
+          "dry"
+        ]
+      },
+      "cue": "hawa",
+      "action": "Move toward Max as he looks up at the air.",
+      "sound": "Light musical pulse",
+      "caption_y": 1615,
+      "fov": 40,
+      "from": [
+        [
+          0.27,
+          2.2,
+          5.22
+        ],
+        [
+          0,
+          1.99,
+          0.35
+        ]
+      ],
+      "to": [
+        [
+          -0.14,
+          2.2,
+          4.45
+        ],
+        [
+          0,
+          1.99,
+          0.35
+        ]
+      ]
+    },
+    "vapor": {
+      "speaker": "Narrator",
+      "set": "macro",
+      "visible": [
+        "vapor"
+      ],
+      "states": {},
+      "cue": "vapor",
+      "action": "Show invisible vapor as moving dots in a magnified view.",
+      "sound": "Light musical pulse",
+      "caption_y": 1550,
+      "fov": 40,
+      "from": [
+        [
+          -0.28,
+          0.22,
+          5.41
+        ],
+        [
+          0,
+          0,
+          0.35
+        ]
+      ],
+      "to": [
+        [
+          0.3,
+          0.09,
+          4.92
+        ],
+        [
+          0,
+          0,
+          0.35
+        ]
+      ]
+    },
+    "cool": {
+      "speaker": "Narrator",
+      "set": "macro",
+      "visible": [
+        "chilled",
+        "vapor",
+        "water"
+      ],
+      "states": {
+        "chilled": [
+          "wet",
+          "wet"
+        ]
+      },
+      "cue": "hawa",
+      "action": "Track the moving dots to the cold wall on the right.",
+      "sound": "Light musical pulse",
+      "caption_y": 1550,
+      "fov": 40,
+      "from": [
+        [
+          0.07,
+          0.4,
+          5.46
+        ],
+        [
+          0,
+          0,
+          0.35
+        ]
+      ],
+      "to": [
+        [
+          -0.48,
+          0.21,
+          4.92
+        ],
+        [
+          0,
+          0,
+          0.35
+        ]
+      ]
+    },
+    "bead": {
+      "speaker": "Narrator",
+      "set": "macro",
+      "visible": [
+        "chilled",
+        "vapor",
+        "water"
+      ],
+      "states": {
+        "chilled": [
+          "wet",
+          "beads"
+        ]
+      },
+      "cue": "condensation",
+      "action": "Gather the incoming vapor into small beads at the wall.",
+      "sound": "Light musical pulse",
+      "caption_y": 1550,
+      "fov": 40,
+      "from": [
+        [
+          -0.48,
+          0.21,
+          4.92
+        ],
+        [
+          0,
+          0,
+          0.35
+        ]
+      ],
+      "to": [
+        [
+          -0.96,
+          0.37,
+          4.36
+        ],
+        [
+          0,
+          0,
+          0.35
+        ]
+      ]
+    },
+    "race": {
+      "speaker": "Narrator",
+      "set": "macro",
+      "visible": [
+        "chilled",
+        "water"
+      ],
+      "states": {
+        "chilled": [
+          "beads",
+          "streak"
+        ]
+      },
+      "cue": "phisal",
+      "action": "Two beads meet, then the heavier drop slides.",
+      "sound": "Water plink at release",
+      "caption_y": 1550,
+      "fov": 40,
+      "from": [
+        [
+          0.9,
+          0.27,
+          4.39
+        ],
+        [
+          0,
+          0,
+          0.35
+        ]
+      ],
+      "to": [
+        [
+          -0.3,
+          0.12,
+          4.96
+        ],
+        [
+          0,
+          0,
+          0.35
+        ]
+      ]
+    },
+    "answer": {
+      "speaker": "Max",
+      "set": "cafe",
+      "visible": [
+        "Max",
+        "room",
+        "chilled",
+        "water",
+        "room"
+      ],
+      "states": {
+        "chilled": [
+          "streak",
+          "streak"
+        ],
+        "room": [
+          "dry",
+          "dry"
+        ]
+      },
+      "cue": "hawa",
+      "action": "Show the streak on the same right-hand can and return to Max.",
+      "sound": "Rising two-note answer",
+      "caption_y": 1615,
+      "fov": 40,
+      "from": [
+        [
+          0.16,
+          2.28,
+          5.04
+        ],
+        [
+          0.12,
+          1.83,
+          0.35
+        ]
+      ],
+      "to": [
+        [
+          0.85,
+          2.23,
+          4.28
+        ],
+        [
+          0.12,
+          1.83,
+          0.35
+        ]
+      ]
+    }
+  }
+}

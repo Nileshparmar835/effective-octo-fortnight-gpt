@@ -48,8 +48,10 @@ def mix(out, beats):
         f.writeframes((np.clip(y, -1, 1) * 32767).astype("<i2").tobytes())
 
 
-def captions(words, beats, rows, pronounce=None):
+def captions(words, beats, rows, pronounce=None, literal=False):
     readings = {"AWS": "A W S", "EC2": "E C two", **(pronounce or {})}
+    if literal:
+        readings = {}
     cues = []
     for b, row in zip(beats, rows, strict=True):
         marks = [w for w in words if b["start"] <= w["start"] < b["speech_end"]]

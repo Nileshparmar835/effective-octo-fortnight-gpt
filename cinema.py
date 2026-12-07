@@ -79,7 +79,13 @@ def film(path, full=False):
     ends = starts[1:] + [beats[-1]["speech_end"] + beats[-1]["pause"]]
     if plan:
         direction.timed_script(out, spec, plan, beats, ends, words)
-    cues = captions(words, beats, rows, spec.get("pronounce"))
+    cues = captions(
+        words,
+        beats,
+        rows,
+        spec.get("pronounce"),
+        literal=spec.get("provider") == "elevenlabs-connector",
+    )
     if not all(a < b for a, b, _ in cues):
         raise ValueError("Repair caption alignment before encoding")
     (out / "captions.srt").write_text(

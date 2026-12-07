@@ -1,0 +1,112 @@
+{
+  "renderer": "cinema",
+  "production": "direction.json",
+  "title": "Band can pe paani kahaan se aaya?",
+  "voice": "7b9mYhmnp0y2qSH1FnBL",
+  "actors": {},
+  "sources": {
+    "water": "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle"
+  },
+  "scenes": [
+    [
+      "hook",
+      "Sealed",
+      "Arre, maine toh can khola bhi nahi... phir ye paani aaya kahaan se?",
+      1.0,
+      "water"
+    ],
+    [
+      "compare",
+      "Two cans",
+      "Dono mein same soda hai. Par boondein sirf thande waale pe kyun?",
+      1.0,
+      "water"
+    ],
+    [
+      "air",
+      "Look closer",
+      "Ek second... can ko chhodo. Uske aas-paas ki hawa pe dhyaan do.",
+      1.0,
+      "water"
+    ],
+    [
+      "vapor",
+      "Invisible water",
+      "Hawa mein bhi paani hota hai. Ise water vapor kehte hain. Ye dikhta nahi hai.",
+      1.0,
+      "water"
+    ],
+    [
+      "cool",
+      "The cold surface",
+      "Ab ye thanda can, apne paas ki hawa ko bhi thanda kar deta hai.",
+      1.0,
+      "water"
+    ],
+    [
+      "bead",
+      "Condensation",
+      "Jab hawa kaafi thandi ho jaati hai, toh can pe paani ki chhoti-chhoti boondein banne lagti hain. Ise kehte hain condensation.",
+      1.0,
+      "water"
+    ],
+    [
+      "race",
+      "Watch the drop",
+      "Dekho, do boondein milin... aur ye badi waali phisal gayi!",
+      1.0,
+      "water"
+    ],
+    [
+      "answer",
+      "Back at the table",
+      "Achha! Toh can se soda leak nahi hua. Ye paani toh hawa se aaya!",
+      1.0,
+      "water"
+    ]
+  ],
+  "provider": "elevenlabs-connector",
+  "model_id": "eleven_v3",
+  "performance": {
+    "hook": {
+      "spoken": "अरे, मैंने तो can खोला भी नहीं... फिर ये पानी आया कहाँ से?",
+      "tag": "curious",
+      "pause": 0.32
+    },
+    "compare": {
+      "spoken": "दोनों में same soda है। पर बूँदें सिर्फ़ ठंडे वाले पे क्यों?",
+      "tag": "",
+      "pause": 0.2
+    },
+    "air": {
+      "spoken": "एक सेकंड... can को छोड़ो। उसके आस-पास की हवा पे ध्यान दो।",
+      "tag": "thoughtful",
+      "pause": 0.23
+    },
+    "vapor": {
+      "spoken": "हवा में भी पानी होता है। इसे water vapor कहते हैं। ये दिखता नहीं है।",
+      "tag": "",
+      "pause": 0.15
+    },
+    "cool": {
+      "spoken": "अब ये ठंडा can, अपने पास की हवा को भी ठंडा कर देता है।",
+      "tag": "",
+      "pause": 0.18
+    },
+    "bead": {
+      "spoken": "जब हवा काफ़ी ठंडी हो जाती है, तो can पे पानी की छोटी-छोटी बूँदें बनने लगती हैं। इसे कहते हैं condensation।",
+      "tag": "",
+      "pause": 0.26
+    },
+    "race": {
+      "spoken": "देखो, दो बूँदें मिलीं... और ये बड़ी वाली फिसल गई!",
+      "tag": "excited",
+      "pause": 0.23
+    },
+    "answer": {
+      "spoken": "अच्छा! तो can से soda leak नहीं हुआ। ये पानी तो हवा से आया!",
+      "tag": "surprised",
+      "pause": 0.85
+    }
+  }
+}

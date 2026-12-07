@@ -6,3 +6,4 @@ models/*.onnx
 models/*.bin
 !models/kokoro-v1.0.int8.onnx
 !models/voices-v1.0.bin
+takes/

@@ -2,13 +2,22 @@
 
 A curious person, a real-world clue and a trip inside the mechanism. This studio creates vertical 3D educational films locally with Python, ModernGL, Kokoro and FFmpeg.
 
+## Friendly Hinglish narration
+
+    /bunty-hinglish Script only. AC room ko thanda kaise karta hai?
+    /direct-education Use ElevenLabs Bunty in friendly Hinglish. Explain how a fridge works. Voice first, then video.
+
+[Connector setup and timing](BUNTY.md) · [Read the full sample](episodes/bunty-can/script.md) · [Claude skill](.claude/skills/bunty-hinglish/SKILL.md)
+
+Bunty is optional and may consume ElevenLabs credits. Local Kokoro remains the default. The new sample contains the script and render instructions. It does not include paid recordings.
+
 ## New production example
 
 **[Watch the sealed-can Short](demo/drops/Sealed-Can.mp4)** · [Complete timed script](demo/drops/script.md) · [Hook workshop](episodes/drops/hooks.md) · [Decoded review frames](demo/drops/review.jpg) · [Direction plan](episodes/drops/direction.json)
 
 ![Max compares a chilled and a room-temperature can](demo/drops/preview.jpg)
 
-The studio now has 23 Claude skills. Run `/complete-script Why does a cold can get wet?` for script development, or use `/direct-education` with your topic for the complete film. The [production contract](DIRECTION.md) covers camera moves, light direction, caption placement, asset state checks and encoded-frame review.
+The studio now has 24 Claude skills. Run `/complete-script Why does a cold can get wet?` for script development, or use `/direct-education` with your topic for the complete film. The [production contract](DIRECTION.md) covers camera moves, light direction, caption placement, asset state checks and encoded-frame review.
 
     python -m unittest discover
     python make.py episodes/drops/lesson.json
