@@ -1,0 +1,15 @@
+---
+name: offline-speech
+description: Write a friendly English, Hindi or Hinglish educational script, synthesize local Supertonic 3 or Maya 2 Native narration, then animate and verify a 3D Short. Use for named engines and offline Hindi requests.
+---
+
+# From topic to a narrated film
+
+Treat $ARGUMENTS as the topic, language, engine and requested deliverable. Follow the production stages in .claude/skills/direct-education/SKILL.md with the following voice order. Run these steps yourself in the repository. Preserve existing films.
+
+1. Choose Supertonic 3 for offline Hindi, Hinglish and unspecified local bilingual speech. Use Maya 2 Native when requested on a compatible GPU. Keep an explicit provider choice. Never substitute a paid connector. For a script alone, write the lines and storyboard, then stop without installing or synthesizing.
+2. Read OFFLINE.md. Inspect the local environment and existing models. Run the matching dependency and installation commands once when setup is requested or needed and online access is permitted. For disconnected work, use --check and existing dependencies only. If missing, name the required setup. Do not fetch online research when disconnected. Use supplied or saved evidence and flag claims you cannot verify.
+3. Apply research-lesson, shorts-hook and complete-script to the actual question. Start a fresh cinema episode with `python new_film.py --provider supertonic3 --language hi "Why a fridge feels warm"`, substituting the engine, language and an ASCII topic title. Replace placeholder sources. Finish every line and the direction plan before voice. Use one personal observation, a question, a visible causal chain and a callback. Show the complete script.
+4. Speak like a curious friend. Try “अरे, फ्रिज तो अंदर से ठंडा है। फिर पीछे इतनी गर्मी क्यों है?” Give the question a beat. Let the answer land with a small realization. Use natural punctuation, no emotion tags. Put Hindi or Hinglish in performance.KEY.spoken using Devanagari, including phonetic loanwords when helpful. Use short Roman captions with the same meaning and matching cue words. Mark a whole English beat with language en. Keep the same voice for each character.
+5. Run `python narrate.py episodes/SLUG/lesson.json` before implementing shot timing. Inspect build/VoiceReport.txt, narration.wav, beats.json and words.json. Check first syllables, names, code switches and the last word by ear where possible. Rewrite awkward speech and rerun. Avoid shortening the audio to hit a target length. Report if listening was unavailable.
+6. For voice-only requests return the WAV here. For films, drive the storyboard, camera, character, mechanism and captions from the measured beats. Word boundaries are estimates. Check contact and reveal timing by playing back the clip if available. Complete scenes.py and direction.json, run `python make.py episodes/SLUG/lesson.json`, inspect preview.jpg and motion.jpg and show the preview. Repair errors and run again with --full. Inspect review.jpg, review.json and the encoded file before delivery. Return video.mp4 with review limitations.

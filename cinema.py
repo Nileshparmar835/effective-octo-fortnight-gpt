@@ -84,7 +84,7 @@ def film(path, full=False):
         beats,
         rows,
         spec.get("pronounce"),
-        literal=spec.get("provider") == "elevenlabs-connector",
+        literal=spec.get("provider") in {"elevenlabs-connector", "supertonic3", "maya2"},
     )
     if not all(a < b for a, b, _ in cues):
         raise ValueError("Repair caption alignment before encoding")

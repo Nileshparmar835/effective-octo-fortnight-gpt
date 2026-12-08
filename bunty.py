@@ -151,7 +151,16 @@ def timing(caption, a, sidecar):
 
 def prepare(path):
     items = plan(path)
-    folder = path.parent / "takes"
+    assemble(
+        path,
+        items,
+        path.parent / "takes",
+        "connector",
+        "Requested Bunty " + BUNTY + " | " + items[0]["request"]["model_id"],
+    )
+
+
+def assemble(path, items, folder, delivery, description):
     streams = []
     beats = []
     words = []
@@ -166,7 +175,7 @@ def prepare(path):
         ]
         if len(files) != 1:
             raise ValueError(
-                f"Expected one audio file for {base}. Generate missing takes with Claude's ElevenLabs connector."
+                f"Expected one audio file for {base}. Check the {delivery} takes."
             )
         clip = decode(files[0])
         marks, method = timing(item["caption"], clip, base.with_suffix(".words.json"))
@@ -183,7 +192,7 @@ def prepare(path):
                 speech_end=(cursor + len(clip)) / SR,
                 pause=pause / SR,
                 text=item["caption"],
-                delivery="connector",
+                delivery=delivery,
                 speed=item["request"]["speed"],
             )
         )
@@ -204,13 +213,7 @@ def prepare(path):
             json.dumps(data, indent=2, ensure_ascii=False), encoding="utf8"
         )
     (out / "VoiceReport.txt").write_text(
-        "Requested Bunty "
-        + BUNTY
-        + " | "
-        + items[0]["request"]["model_id"]
-        + "\n"
-        + "\n".join(report)
-        + "\n",
+        description + "\n" + "\n".join(report) + "\n",
         encoding="utf8",
     )
     print(f"Imported {len(items)} takes, {cursor/SR:.2f} seconds")

@@ -2,6 +2,12 @@
 
 A curious person, a real-world clue and a trip inside the mechanism. This studio creates vertical 3D educational films locally with Python, ModernGL, Kokoro and FFmpeg.
 
+## Offline Hindi and English
+
+    /direct-education Supertonic 3, friendly Hinglish. Why does a fridge feel warm at the back? Script first, voice next, then the full 3D video.
+
+[Install Supertonic 3 or Maya 2 Native and try the bilingual example](OFFLINE.md). Supertonic runs on CPU. Maya requires Linux and an NVIDIA GPU. Download the selected weights once after cloning. New offline Hindi and Hinglish requests use Supertonic by default.
+
 ## Friendly Hinglish narration
 
     /bunty-hinglish Script only. AC room ko thanda kaise karta hai?
@@ -9,7 +15,7 @@ A curious person, a real-world clue and a trip inside the mechanism. This studio
 
 [Connector setup and timing](BUNTY.md) · [Read the full sample](episodes/bunty-can/script.md) · [Claude skill](.claude/skills/bunty-hinglish/SKILL.md)
 
-Bunty is optional and may consume ElevenLabs credits. Local Kokoro remains the default. The new sample contains the script and render instructions. It does not include paid recordings.
+Bunty is optional and may consume ElevenLabs credits. Local Kokoro remains the default for unspecified English episodes. The new sample contains the script and render instructions. It does not include paid recordings.
 
 ## New production example
 
@@ -17,7 +23,7 @@ Bunty is optional and may consume ElevenLabs credits. Local Kokoro remains the d
 
 ![Max compares a chilled and a room-temperature can](demo/drops/preview.jpg)
 
-The studio now has 24 Claude skills. Run `/complete-script Why does a cold can get wet?` for script development, or use `/direct-education` with your topic for the complete film. The [production contract](DIRECTION.md) covers camera moves, light direction, caption placement, asset state checks and encoded-frame review.
+The studio now has 25 Claude skills. Run `/complete-script Why does a cold can get wet?` for script development, or use `/direct-education` with your topic for the complete film. The [production contract](DIRECTION.md) covers camera moves, light direction, caption placement, asset state checks and encoded-frame review.
 
     python -m unittest discover
     python make.py episodes/drops/lesson.json

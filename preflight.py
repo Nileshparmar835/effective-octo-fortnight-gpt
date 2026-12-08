@@ -14,6 +14,10 @@ def check(path):
         from bunty import requests
 
         requests(spec)
+    if spec.get("provider") in {"supertonic3", "maya2"}:
+        from offline_voice import plan
+
+        plan(spec)
     rows = spec["scenes"]
     if not rows or not spec["voice"].strip():
         raise ValueError("Missing narration or scenes")

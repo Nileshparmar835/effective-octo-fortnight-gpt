@@ -1,0 +1,3 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+-r requirements.txt
+maya3 @ git+https://github.com/MayaResearch/maya2-native.git@c6b376868e268551d065c4206193e96257bef4a1
