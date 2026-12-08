@@ -1,7 +1,7 @@
-"""Explicit, resumable installation of revision-pinned voice assets."""
+"""Reassemble and verify the bundled voice models locally, without a network."""
 
 from pathlib import Path
-import argparse, hashlib, json, shutil, subprocess, concurrent.futures
+import argparse, hashlib, json, tempfile, concurrent.futures
 
 ROOT = Path(__file__).resolve().parent
 MODELS = json.loads((ROOT / "speech_models.json").read_text(encoding="utf8"))
@@ -21,6 +21,40 @@ def valid(path, meta):
     return h.hexdigest() == meta["digest"]
 
 
+PART_SIZE = 48 * 1024**2
+
+
+def restore(path, meta):
+    """Publish a complete verified file atomically. Leave Git parts untouched."""
+    size = meta["size"]
+    if size <= PART_SIZE:
+        raise FileNotFoundError(f"Restore the missing tracked file from Git: {path}")
+    with tempfile.NamedTemporaryFile(
+        dir=path.parent, prefix=".joining-", delete=False
+    ) as out:
+        tmp = Path(out.name)
+    try:
+        h = hashlib.sha256()
+        with tmp.open("wb") as out:
+            for i, offset in enumerate(range(0, size, PART_SIZE)):
+                part = path.with_name(path.name + f".part-{i:03d}")
+                if not part.is_file() or part.stat().st_size != min(
+                    PART_SIZE, size - offset
+                ):
+                    raise ValueError(
+                        f"Restore missing or truncated part from Git: {part}"
+                    )
+                with part.open("rb") as src:
+                    for block in iter(lambda: src.read(4 * 1024**2), b""):
+                        h.update(block)
+                        out.write(block)
+        if h.hexdigest() != meta["digest"]:
+            raise ValueError(f"Corrupt model parts for {path}. Restore them from Git.")
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def install(name, check=False):
     if name == "maya2":
         for dep in ("mimi", "ecapa"):
@@ -33,50 +67,17 @@ def install(name, check=False):
         path = base / file
         if valid(path, meta):
             return
+        if path.exists():
+            raise ValueError(
+                f"Invalid file. Move it aside and restore from Git or rebuild: {path}"
+            )
         if check:
             raise ValueError(
-                f"Missing or invalid {path}. Run python install_speech.py {name} online."
+                f"Missing {path}. Run python install_speech.py {name} locally."
             )
-        if path.exists():
-            raise ValueError(f"Move the modified file aside first: {path}")
-        path.parent.mkdir(exist_ok=True, parents=True)
-        part = path.with_name(path.name + ".part")
-        if (
-            part.exists()
-            and part.stat().st_size >= meta["size"]
-            and not valid(part, meta)
-        ):
-            part.unlink()
-        if not valid(part, meta):
-            print("Fetching", name, file, flush=True)
-            url = f"https://huggingface.co/{spec['repo']}/resolve/{spec['revision']}/{file}"
-            subprocess.run(
-                [
-                    "curl",
-                    "-q",
-                    "-fLsS",
-                    "--retry",
-                    "3",
-                    "--connect-timeout",
-                    "30",
-                    "--speed-limit",
-                    "1024",
-                    "--speed-time",
-                    "120",
-                    "-C",
-                    "-",
-                    "-o",
-                    str(part),
-                    url,
-                ],
-                check=True,
-            )
-        if not valid(part, meta):
-            raise ValueError(f"Integrity check failed for {file}")
-        part.replace(path)
+        print("Reassembling", name, file, flush=True)
+        restore(path, meta)
 
-    if not check and not shutil.which("curl"):
-        raise RuntimeError("Install curl first.")
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(one, spec["files"].items()))
     print("Verified", name, len(spec["files"]), "files")

@@ -6,7 +6,7 @@ A curious person, a real-world clue and a trip inside the mechanism. This studio
 
     /direct-education Supertonic 3, friendly Hinglish. Why does a fridge feel warm at the back? Script first, voice next, then the full 3D video.
 
-[Install Supertonic 3 or Maya 2 Native and try the bilingual example](OFFLINE.md). Supertonic runs on CPU. Maya requires Linux and an NVIDIA GPU. Download the selected weights once after cloning. New offline Hindi and Hinglish requests use Supertonic by default.
+[Install Supertonic 3 or Maya 2 Native and try the bilingual example](OFFLINE.md). Supertonic runs on CPU. Maya requires Linux and an NVIDIA GPU. The [model weights](models/) ship in normal Git files. First use joins the larger files offline. See the [included licenses and use restrictions](models/NOTICE.md). New offline Hindi and Hinglish requests use Supertonic by default.
 
 ## Friendly Hinglish narration
 
