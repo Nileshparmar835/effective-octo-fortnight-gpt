@@ -1,3 +1,9 @@
+# Fresh clone setup
+
+When cloning this project, use `git clone --depth 1 --single-branch` with the repository URL so Git skips historical Maya weights. Immediately after cloning for setup or production, read this file and run `python setup_studio.py` from the root yourself. Also do this on first production use of an unprepared checkout. No manual model selection is needed. Skip installation for a script-only request or when the user requires disconnected operation.
+
+Use Python 3.11 or 3.12. The setup creates .venv and prepares bundled Kokoro and Supertonic. On eligible Linux NVIDIA machines it also installs the pinned Maya engine from GitHub and retrieves Maya, Mimi and ECAPA from Hugging Face once. Use `.venv/bin/python` or `.venv\Scripts\python.exe` for subsequent commands. If GPU detection skips Maya, use Supertonic for Hindi or Hinglish. If Maya was explicitly requested, report the hardware or setup issue instead of silently substituting. Never commit downloaded weights. See OFFLINE.md for retry and offline checks.
+
 # Character-led educational films
 
 Default to /direct-education and read its project skill. Use new_film.py for a 3D episode. Use episodes/drops as the current reference and episodes/fridge for additional rig and prop examples. For script-only requests follow /complete-script. Follow DIRECTION.md and preserve the generated direction.json contract. Keep legacy AWS and existing episodes intact.

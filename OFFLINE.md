@@ -8,37 +8,29 @@ Open the repository in Claude Code. Ask for a film with one of these prompts.
 
 Claude writes the script and scene code. Local models synthesize speech. Python, ModernGL and FFmpeg render the film. Once installed, narration and rendering can run disconnected with a prepared lesson. Claude access and fresh web research have separate connectivity requirements.
 
-## Clone with the weights
+## First setup
 
-A regular clone contains Kokoro, Supertonic 3, Maya 2 Native, Mimi and ECAPA. The additional model payload is about 5.9 GB. Plan for about 18 GB of disk space for a normal clone with Git history, checked-out files and all reassembled weights, plus Python dependencies, render outputs and working space. Clone the branch containing this change or use main once merged.
+Use Python 3.11 or 3.12, Git, FFmpeg including ffprobe, and an OpenGL 3.3 driver with EGL on Linux. Use a shallow clone to skip older commits containing Maya assets.
 
-Larger weights are stored as ordinary 48 MiB Git parts. Neither Git LFS nor a separate model host is needed. First synthesis automatically joins the selected engine's parts locally. Keep the tracked parts in place. To prepare all bundled speech assets explicitly, run these commands from the repository root even when disconnected.
+    git clone --depth 1 --single-branch https://github.com/Nileshparmar835/effective-octo-fortnight-gpt.git studio
+    cd studio
+    python setup_studio.py
+
+Claude follows CLAUDE.md and runs the last command on a fresh production checkout. Git itself only checks out files. Setup creates .venv, verifies Kokoro and assembles the bundled Supertonic 3 parts. Activate with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash. Python package installation needs internet access on a fresh machine.
+
+### Automatic Maya installation
+
+On Linux the script checks the first GPU with nvidia-smi for an 8 GB class NVIDIA card and CUDA driver support of 12.8 or newer. It installs the pinned Maya engine from GitHub and uses curl to retrieve about 5.49 GB from Hugging Face, plus space for PyTorch and runtime dependencies. Maya includes the Mimi codec and ECAPA speaker encoder. These files stay in ignored local model folders. On other machines setup skips Maya. Use `--mode cpu` to opt out or `--mode maya` to override detection on a known compatible machine.
+
+To resume only the Maya weight transfer, run `python install_speech.py maya2 --download`. Downloads use pinned revisions and are checked against speech_models.json before publication. Rerunning skips verified files. If a completed file fails verification, move it aside and retry. An existing checkout with assembled Maya files can reuse them.
+
+### Disconnected use
+
+Once setup succeeds, synthesis and rendering need no model network access. Ordinary narration never initiates a download. To verify installed models locally, run the last command only if Maya was installed.
 
     python fetch_models.py
-    python install_speech.py supertonic3 maya2
-    python install_speech.py supertonic3 maya2 --check
-
-## One-time runtime setup
-
-Use Python 3.11 or 3.12, Git, FFmpeg including ffprobe, and an OpenGL 3.3 driver with EGL on Linux. Run from the project root. Create a virtual environment with `python -m venv .venv`. Activate with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` in Bash. Select one engine below. Installing Python packages normally uses the internet. Prepare packages in advance for a disconnected machine.
-
-### Supertonic 3 on CPU
-
-One multilingual model, about 401 MB including all ten styles. English and Hindi share the same files.
-
-    python -m pip install -r requirements-supertonic3.txt
-    python install_speech.py supertonic3
     python install_speech.py supertonic3 --check
-
-### Maya 2 Native on NVIDIA
-
-Use Linux with an NVIDIA GPU, at least 8 GB VRAM and a CUDA 12.8 compatible driver. Allow about 5.49 GB for model data plus space for PyTorch and its dependencies. The upstream Python package is named maya3. The repository includes the Mimi codec and ECAPA encoder.
-
-    python -m pip install -r requirements-maya2.txt
-    python install_speech.py maya2
     python install_speech.py maya2 --check
-
-The installer verifies the original byte counts and hashes in speech_models.json. It never downloads weights. The --check flag only validates ready-to-use files. If a tracked part is missing or corrupt, restore the indicated file from a complete Git checkout. If a reconstructed file is corrupt, move it aside and rerun the installer. Rerunning skips valid files. Neither provider needs an API key. Kokoro and optional ElevenLabs imports retain their existing routes.
 
 ## Try a complete episode offline
 
@@ -68,7 +60,7 @@ Use M1 through M5 or F1 through F5 for Supertonic. Maya defaults to Ahana. Choos
 
 ## Model credits and terms
 
-Review the applicable terms before use or redistribution. See [model attribution and use restrictions](models/NOTICE.md). The repository includes upstream model cards and license notices. Reassembly preserves the original bytes.
+Review the applicable terms before use or redistribution. See [model attribution and use restrictions](models/NOTICE.md). The Maya download includes upstream model cards and available licenses.
 
 - [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3) under [Open RAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE) with use restrictions.
 - [Maya Research Maya 2 Native](https://huggingface.co/maya-research/maya2-native) and [engine](https://github.com/MayaResearch/maya2-native) under Apache 2.0.

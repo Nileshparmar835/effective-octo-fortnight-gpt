@@ -1,6 +1,7 @@
-"""Reassemble and verify the bundled voice models locally, without a network."""
+"""Prepare local speech weights. Only --download allows network access."""
 
 from pathlib import Path
+import subprocess
 import argparse, hashlib, json, tempfile, concurrent.futures
 
 ROOT = Path(__file__).resolve().parent
@@ -55,10 +56,30 @@ def restore(path, meta):
         tmp.unlink(missing_ok=True)
 
 
-def install(name, check=False):
+def download_file(spec, file, path, meta):
+    """Resume a pinned upstream file and publish it only after verification."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_name(path.name + ".partial")
+    url = f"https://huggingface.co/{spec['repo']}/resolve/{spec['revision']}/{file}"
+    if not part.exists() or part.stat().st_size < meta["size"]:
+        print("Downloading", file, flush=True)
+        subprocess.run([
+            "curl", "-q", "-fLsS", "--proto", "=https", "--proto-redir", "=https",
+            "--retry", "3", "--connect-timeout", "30", "--speed-limit", "1024",
+            "--speed-time", "120", "-C", "-", "-o", str(part), url,
+        ], check=True)
+    if not valid(part, meta):
+        part.unlink(missing_ok=True)
+        raise ValueError(f"Integrity check failed for {file}. Retry setup.")
+    part.replace(path)
+
+
+def install(name, check=False, *, download=False):
+    if check and download:
+        raise ValueError("Verification must run offline")
     if name == "maya2":
         for dep in ("mimi", "ecapa"):
-            install(dep, check)
+            install(dep, check, download=download)
     spec = MODELS[name]
     base = ROOT / "models" / name
 
@@ -69,8 +90,15 @@ def install(name, check=False):
             return
         if path.exists():
             raise ValueError(
-                f"Invalid file. Move it aside and restore from Git or rebuild: {path}"
+                f"Invalid file. Move it aside and rerun setup: {path}"
             )
+        if name != "supertonic3":
+            if not download:
+                raise FileNotFoundError(
+                    f"Missing {path}. Run python install_speech.py maya2 --download online."
+                )
+            download_file(spec, file, path, meta)
+            return
         if check:
             raise ValueError(
                 f"Missing {path}. Run python install_speech.py {name} locally."
@@ -87,7 +115,9 @@ def install(name, check=False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("models", nargs="+", choices=list(MODELS))
-    ap.add_argument("--check", action="store_true", help="Offline verification only")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--download", action="store_true", help="Fetch missing Maya assets from Hugging Face")
+    mode.add_argument("--check", action="store_true", help="Offline verification only")
     args = ap.parse_args()
     for name in args.models:
-        install(name, args.check)
+        install(name, args.check, download=args.download)
