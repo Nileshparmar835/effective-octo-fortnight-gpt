@@ -2,11 +2,19 @@
 
 A curious person, a real-world clue and a trip inside the mechanism. This studio creates vertical 3D educational films locally with Python, ModernGL, Kokoro and FFmpeg.
 
+## Fast clone and automatic setup
+
+    git clone --depth 1 --single-branch https://github.com/Nileshparmar835/effective-octo-fortnight-gpt.git studio
+    cd studio
+    python setup_studio.py
+
+Claude should run setup immediately after cloning. Plain Git performs only the checkout. Use the shallow clone above because older commits still contain 5.49 GB of Maya assets. Setup selects CPU or NVIDIA automatically. Use `python setup_studio.py --mode cpu` to skip Maya even on a GPU machine.
+
 ## Offline Hindi and English
 
     /direct-education Supertonic 3, friendly Hinglish. Why does a fridge feel warm at the back? Script first, voice next, then the full 3D video.
 
-[Install Supertonic 3 or Maya 2 Native and try the bilingual example](OFFLINE.md). Supertonic runs on CPU. Maya requires Linux and an NVIDIA GPU. The [model weights](models/) ship in normal Git files. First use joins the larger files offline. See the [included licenses and use restrictions](models/NOTICE.md). New offline Hindi and Hinglish requests use Supertonic by default.
+[Install Supertonic 3 or Maya 2 Native and try the bilingual example](OFFLINE.md). Supertonic runs on CPU. Maya requires Linux and an NVIDIA GPU. Kokoro and Supertonic ship in Git. The setup script installs Maya separately on compatible machines. See the [included licenses and use restrictions](models/NOTICE.md). New offline Hindi and Hinglish requests use Supertonic by default.
 
 ## Friendly Hinglish narration
 
