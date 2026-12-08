@@ -16,10 +16,10 @@ def main():
 
     spec = json.loads(args.lesson.read_text(encoding="utf8"))
     provider = spec.get("provider", "kokoro")
-    if provider not in {"kokoro", "elevenlabs-connector"}:
+    if provider not in {"kokoro", "elevenlabs-connector", "supertonic3", "maya2"}:
         parser.error("Unknown speech provider")
-    if provider == "elevenlabs-connector" and spec.get("renderer") != "cinema":
-        parser.error("Use the cinema renderer for Bunty")
+    if provider != "kokoro" and spec.get("renderer") != "cinema":
+        parser.error("Use the cinema renderer for this speech provider")
     if spec.get("renderer") == "cinema":
         from preflight import check
         from cinema import film
@@ -30,7 +30,8 @@ def main():
 
             import_takes(args.lesson)
         else:
-            fetch()
+            if provider == "kokoro":
+                fetch()
             prepare(args.lesson)
         film(args.lesson, args.full)
         return

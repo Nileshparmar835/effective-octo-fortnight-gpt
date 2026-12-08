@@ -1,10 +1,10 @@
 """Start a character-driven 3D lesson, preserving every existing episode."""
 
-import json, re, sys
+import argparse, json, re
 from pathlib import Path
 
 
-def create(title, base=Path("episodes"), bunty=False):
+def create(title, base=Path("episodes"), bunty=False, provider=None, language="en"):
     slug = re.sub("[^a-z0-9]+", "-", title.lower()).strip("-")
     if not slug:
         raise ValueError("Give the episode a title")
@@ -30,6 +30,17 @@ def create(title, base=Path("episodes"), bunty=False):
         sources={"primary": "ADD_VERIFIED_URL"},
         scenes=rows,
     )
+    if provider:
+        from offline_voice import DEFAULTS
+
+        voice = DEFAULTS[provider]
+        spec.update(
+            provider=provider,
+            language=language,
+            voice=voice,
+            actors={k: voice for k in spec["actors"]},
+            performance={},
+        )
     if bunty:
         from bunty import BUNTY, PROVIDER
 
@@ -70,7 +81,18 @@ def shot(s,key,p,t,talk):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--bunty", action="store_true")
+    group.add_argument("--provider", choices=["supertonic3", "maya2"])
+    parser.add_argument("--language", choices=["hi", "en"])
+    parser.add_argument("title", nargs="+")
+    args = parser.parse_args()
+    if args.language and not args.provider:
+        parser.error("--language requires --provider")
     create(
-        " ".join(x for x in sys.argv[1:] if x != "--bunty"),
-        bunty="--bunty" in sys.argv[1:],
+        " ".join(args.title),
+        bunty=args.bunty,
+        provider=args.provider,
+        language=args.language or "en",
     )

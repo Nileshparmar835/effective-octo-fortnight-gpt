@@ -1,0 +1,3 @@
+# Preserve publisher bytes and Git blob IDs even with core.autocrlf on Windows.
+models/** -text
+models/**/*.part-* binary
