@@ -89,7 +89,7 @@ class LocalSpeech(unittest.TestCase):
             "offline_voice.install", return_value=root
         ) as verify:
             synth = offline_voice.load("maya2")
-            verify.assert_called_once_with("maya2", check=True)
+            verify.assert_called_once_with("maya2")
             self.assertEqual(os.environ["HF_HUB_OFFLINE"], "1")
             self.assertEqual(os.environ["MAYA3_MIMI_DIR"], str(self.base / "mimi"))
             self.assertEqual(os.environ["MAYA3_ECAPA_DIR"], str(self.base / "ecapa"))
@@ -106,7 +106,7 @@ class LocalSpeech(unittest.TestCase):
         }
         with patch.object(install_speech, "ROOT", self.base), patch.object(
             install_speech, "MODELS", dict.fromkeys(["maya2", "mimi", "ecapa"], fixture)
-        ), patch("install_speech.subprocess.run") as run:
+        ), patch("subprocess.run") as run:
             for name in ("maya2", "mimi", "ecapa"):
                 folder = self.base / "models" / name
                 folder.mkdir(parents=True)
@@ -116,3 +116,20 @@ class LocalSpeech(unittest.TestCase):
             with self.assertRaises(ValueError):
                 install_speech.install("maya2", True)
             run.assert_not_called()
+
+    def test_restore_parts(self):
+        path = self.base / "model"
+        meta = {"size": 7, "digest": hashlib.sha256(b"abcdefg").hexdigest()}
+        with patch.object(install_speech, "PART_SIZE", 4):
+            (self.base / "model.part-000").write_bytes(b"abcd")
+            with self.assertRaisesRegex(ValueError, "missing or truncated"):
+                install_speech.restore(path, meta)
+            (self.base / "model.part-001").write_bytes(b"bad")
+            with self.assertRaisesRegex(ValueError, "Corrupt"):
+                install_speech.restore(path, meta)
+            self.assertFalse(path.exists())
+            self.assertFalse(list(self.base.glob(".joining-*")))
+            (self.base / "model.part-001").write_bytes(b"efg")
+            install_speech.restore(path, meta)
+            self.assertEqual(path.read_bytes(), b"abcdefg")
+            self.assertEqual((self.base / "model.part-000").read_bytes(), b"abcd")

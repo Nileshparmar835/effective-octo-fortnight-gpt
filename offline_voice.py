@@ -63,7 +63,7 @@ def plan(spec):
 def load(engine):
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
-    root = install(engine, check=True)
+    root = install(engine)
     if engine == "supertonic3":
         from supertonic import TTS
 
