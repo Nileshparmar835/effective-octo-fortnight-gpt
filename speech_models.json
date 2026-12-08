@@ -1,0 +1,182 @@
+{
+  "supertonic3": {
+    "repo": "Supertone/supertonic-3",
+    "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+    "files": {
+      "LICENSE": {
+        "size": 15007,
+        "digest": "1e2cbe6cef94c8cdf3ed1fcebc0f5317ca7ad5a1"
+      },
+      "README.md": {
+        "size": 9189,
+        "digest": "6f4f5c5d7afbe9d45bc107ebc9c6629c3ea5c135"
+      },
+      "config.json": {
+        "size": 174,
+        "digest": "19c2e8b0aa701c1017ca22a22cd519354854e4b1"
+      },
+      "onnx/duration_predictor.onnx": {
+        "size": 3700147,
+        "digest": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db"
+      },
+      "onnx/text_encoder.onnx": {
+        "size": 36416150,
+        "digest": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff"
+      },
+      "onnx/tts.json": {
+        "size": 8253,
+        "digest": "28575b0793c92607a0f0a292550df9bd17709a79"
+      },
+      "onnx/unicode_indexer.json": {
+        "size": 277676,
+        "digest": "3aaf4d33024aff0be455633c24b3636b3a810150"
+      },
+      "onnx/vector_estimator.onnx": {
+        "size": 256534781,
+        "digest": "883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c"
+      },
+      "onnx/vocoder.onnx": {
+        "size": 101424195,
+        "digest": "085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba"
+      },
+      "voice_styles/F1.json": {
+        "size": 292046,
+        "digest": "421365f307ed1535d8da16845031d0e9fa3e60c5"
+      },
+      "voice_styles/F2.json": {
+        "size": 292423,
+        "digest": "b09a3a433df8a4856d1d7d64736a56ddf37a4ea3"
+      },
+      "voice_styles/F3.json": {
+        "size": 290794,
+        "digest": "a366f94c77c4b440404071f1a52bed3ccf83a5ff"
+      },
+      "voice_styles/F4.json": {
+        "size": 291808,
+        "digest": "39c78a52795320c6101b7eaf984c0e2352fbdc18"
+      },
+      "voice_styles/F5.json": {
+        "size": 291479,
+        "digest": "06983f8816ad00a8eeb7efd37a33d457587e16f8"
+      },
+      "voice_styles/M1.json": {
+        "size": 291748,
+        "digest": "bddfff85a7c4c140c11620bd7005d86681dccdac"
+      },
+      "voice_styles/M2.json": {
+        "size": 292055,
+        "digest": "602ff6c4d6d48cdb71c37461f7c175d71fe8b34b"
+      },
+      "voice_styles/M3.json": {
+        "size": 290198,
+        "digest": "000b60436b77619b933fdc33628ad737595e6794"
+      },
+      "voice_styles/M4.json": {
+        "size": 291522,
+        "digest": "aae253ae81185fa06a6469c3f1cdff04ed121ddf"
+      },
+      "voice_styles/M5.json": {
+        "size": 291469,
+        "digest": "0536b252698830f8536c077edcb94e1ce4768ab6"
+      }
+    }
+  },
+  "maya2": {
+    "repo": "maya-research/maya2-native",
+    "revision": "87a83efdd6551e038246b6b37836a6264713eec3",
+    "files": {
+      "LICENSE": {
+        "size": 10140,
+        "digest": "d0381d6d04c77c78c42ae875f97d38483ba0c636"
+      },
+      "README.md": {
+        "size": 40138,
+        "digest": "5ffb8a966e84ea99ce1674d39ef87abf5adf4a63"
+      },
+      "backbone/config.json": {
+        "size": 1418,
+        "digest": "a5695e37eb40f9eca6948231d972de12dd9e95c5"
+      },
+      "backbone/generation_config.json": {
+        "size": 165,
+        "digest": "eb6c2bc34c5cd5de1dc29532907b2261ced6d6d3"
+      },
+      "backbone/tokenizer.json": {
+        "size": 16103051,
+        "digest": "26c51f9b772f9084ed6bdeabc44b7c15397c12966bfa3e1c09b025e82f4fdbaf"
+      },
+      "backbone/tokenizer_config.json": {
+        "size": 159,
+        "digest": "687d192e2a003eb715e330bbb180bc0eb7deb940"
+      },
+      "config.json": {
+        "size": 331,
+        "digest": "afe4b4629954a842817179c2c2060603735b8a02"
+      },
+      "maya3_config.json": {
+        "size": 1333,
+        "digest": "71a5e00d581882243f1aa8bbbaeb6a30eec1fd76"
+      },
+      "model-00001-of-00002.safetensors": {
+        "size": 5000017272,
+        "digest": "a6f3488abb925ec758a3e6908ffa105f4b2db93662e1471be6819111196c7f8c"
+      },
+      "model-00002-of-00002.safetensors": {
+        "size": 4862496,
+        "digest": "5e3bfab00767a3035a93f527c6021e7ab01988d63ddf137ccbf1edb13e4d75d2"
+      },
+      "model.safetensors.index.json": {
+        "size": 56957,
+        "digest": "55e2ce7afdf2bd49aeffecd4c9185372443e552c"
+      },
+      "voices/voices.json": {
+        "size": 6013,
+        "digest": "8f48942a7300901b020c18ff8c4131b0ba2d0df5"
+      }
+    }
+  },
+  "mimi": {
+    "repo": "kyutai/mimi",
+    "revision": "89091b3e466eb6a9d11e537bf26b144f194978f7",
+    "files": {
+      "README.md": {
+        "size": 4357,
+        "digest": "d1e30734ef1f02f47b5d4ade90707fbe5412151c"
+      },
+      "config.json": {
+        "size": 1117,
+        "digest": "907c57dc64c983785bfc68572e4e8ab8eddd64b8"
+      },
+      "model.safetensors": {
+        "size": 384649828,
+        "digest": "bac7e85083dcded655d24eaadde7e6eea34c0da1b35fa2d284e641bd2b942a5e"
+      },
+      "preprocessor_config.json": {
+        "size": 234,
+        "digest": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+      }
+    }
+  },
+  "ecapa": {
+    "repo": "speechbrain/spkrec-ecapa-voxceleb",
+    "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+    "files": {
+      "README.md": {
+        "size": 5377,
+        "digest": "6023cecccb30eba7ed77fea84a9e47d334dd3a6c"
+      },
+      "config.json": {
+        "size": 51,
+        "digest": "2e8b3b4d97ae58d7daa78954a5c7f5b8abb42934"
+      },
+      "embedding_model.ckpt": {
+        "size": 83316686,
+        "digest": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2"
+      },
+      "hyperparams.yaml": {
+        "size": 1919,
+        "digest": "70e4cd0beb74ca08a2df9de6bd79d938670a4d15"
+      }
+    }
+  }
+}

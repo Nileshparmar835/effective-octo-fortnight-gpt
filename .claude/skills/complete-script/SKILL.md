@@ -5,6 +5,8 @@ description: Write a full original English or Hinglish Shorts script with dialog
 
 # Complete Script
 
+For Supertonic, Maya or offline Hindi/Hinglish, follow .claude/skills/offline-speech/SKILL.md. Use its provider-specific scaffold once, finish the script, run narrate.py before animation, then reuse the measured takes in make.py. Skip Kokoro and connector instructions on this route.
+
 For Bunty or ElevenLabs requests, apply .claude/skills/bunty-hinglish/SKILL.md first. Use python new_film.py --bunty "Topic" when creating the episode. Write natural, warm Hinglish unless the user requests another language. For scripts only, stop before any speech request. Otherwise generate and import connector takes before implementing animation timing. Skip Kokoro-specific voice settings on this path. Keep the same speaker identity and clean Roman captions.
 
 Treat $ARGUMENTS as the topic. Use research-lesson first. Identify one viewer, one misconception and the exact sentence the viewer should be able to explain. Decide what the first frame proves. Run shorts-hook and choose one opening before writing the rest.

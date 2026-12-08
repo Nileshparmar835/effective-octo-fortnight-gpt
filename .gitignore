@@ -7,3 +7,7 @@ models/*.bin
 !models/kokoro-v1.0.int8.onnx
 !models/voices-v1.0.bin
 takes/
+models/supertonic3/
+models/maya2/
+models/mimi/
+models/ecapa/
