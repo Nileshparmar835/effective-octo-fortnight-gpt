@@ -1,0 +1,12 @@
+{
+  "library_name": "maya3",
+  "model_type": "maya3",
+  "model_config": "maya3_config.json",
+  "backbone": "backbone/config.json",
+  "codec": "kyutai/mimi",
+  "speaker_encoder": "speechbrain/spkrec-ecapa-voxceleb",
+  "sample_rate": 24000,
+  "frame_rate": 12.5,
+  "num_codebooks": 32,
+  "loader": "maya3.Maya3TTS.from_pretrained"
+}
